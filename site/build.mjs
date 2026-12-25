@@ -79,12 +79,22 @@ const poster=await readFile(posterName)
 assert(poster.subarray(0,5).toString()==='%PDF-')
 const pdf=await readFile(pdfName)
 assert(pdf.subarray(0,5).toString()==='%PDF-')
-const values={CSS:await text('guide.css')+'\n'+await text('exploded.css'),STEPS:buf.toString('base64'),GEO:geo,JS:bundle.outputFiles[0].text.replaceAll('</script','<\\/script'),CREDITS:credits.replaceAll('&','&amp;').replaceAll('<','&lt;')}
+const PROJECT='https://download.authentikit.org/filebase/index.php?file/83-f-86-sabre-throttle/'
+function source(id){
+ return `<div class="source-note">
+  <strong>Assembly aid only</strong>
+  <a id="${id}" href="${PROJECT}" target="_blank" rel="noopener noreferrer" aria-label="Original AuthentiKit F-86 Sabre Throttle project and downloads"><span>Original AuthentiKit </span>F-86 project ↗</a>
+  <span class="source-thanks">Thank you, <a href="https://authentikit.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit AuthentiKit.org">AuthentiKit</a><span>, for designing<span class="long-credit">, testing</span> and sharing this throttle.</span></span>
+ </div>`
+}
+const values={PROJECT,SOURCE:source('original'),XSOURCE:source('xoriginal'),
+ CSS:await text('guide.css')+'\n'+await text('exploded.css')+'\n'+await text('credits.css'),STEPS:buf.toString('base64'),GEO:geo,JS:bundle.outputFiles[0].text.replaceAll('</script','<\\/script'),CREDITS:credits.replaceAll('&','&amp;').replaceAll('<','&lt;')}
 function render(sheets,attachment=""){
  const subs={...values,PDF:attachment,POSTER:attachment?poster.toString('base64'):'',SHEETS:JSON.stringify(sheets)}
  const html=template.replace(/@@([A-Z]+)@@/g,(_,name)=>subs[name])
  assert(!html.includes('/Users/')&&!html.includes('file:///'))
- assert(html.includes('file/83-f-86-sabre-throttle/'))
+ for(const id of ['original','xoriginal'])assert(html.includes('id="'+id+'" href="'+PROJECT+'"'))
+ assert(!html.includes('@@PROJECT@@')&&html.includes('independent assembly aid only'))
  return html
 }
 await mkdir('dist',{recursive:true})

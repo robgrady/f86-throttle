@@ -63,7 +63,7 @@
 .xrow .xgo{flex:none;white-space:nowrap;color:#1156bc;font-size:13px}
 #xnote{font-size:12px;color:var(--sub);padding:11px 16px;border-top:1px solid var(--border)}
 #xerror{position:absolute;left:8%;right:8%;top:20%;text-align:center}
-@media(max-width:1120px){.xtotals{display:none}}
+@media(max-width:1570px){.xtotals{display:none}}
 @media(max-width:980px){
  #xview .xheader{padding:9px;gap:7px}
  #xview .xheader button,#xposter{font-size:13px;padding:7px}
@@ -94,7 +94,7 @@
 }
 @media(max-width:580px){header{padding-inline:7px;gap:5px}.logo span,.logo svg{display:none}#where{white-space:nowrap}#seeAll span{display:none}#seeAll b{display:inline}#seeAll{gap:0}}
 @media(max-width:379px){#xview h2{font-size:17px}#xview .xheader button,#xposter{font-size:12px}#xview .xheader{gap:4px;padding-inline:5px}#seeAll{padding:5px;font-size:11px}}
-@media(max-width:344px){.logo{font-size:13px}#original{font-size:10px}header{gap:3px;padding-inline:3px}#index,#seeAll{padding-inline:3px}#about{padding:3px}}
+@media(max-width:344px){.logo{font-size:13px}header{gap:3px;padding-inline:3px}#index,#seeAll{padding-inline:3px}#about{padding:3px}}
 @media(max-height:480px) and (orientation:landscape){
  #xtools{position:absolute;top:0;z-index:2;width:100%;padding:4px 7px}
  #xtools button,#xtools select{padding:3px 7px;min-height:30px}

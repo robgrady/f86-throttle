@@ -2,7 +2,11 @@
 
 [**Open the interactive guide**](https://robgrady.github.io/f86-throttle/) · [Try a screw placement](https://robgrady.github.io/f86-throttle/#s176) · [Printable 20-page PDF](https://robgrady.github.io/f86-throttle/F-86-Assembly-Guide.pdf) · [Standalone HTML for offline use](https://robgrady.github.io/f86-throttle/F-86-3D-Assembly.html)
 
-An independent guide for people who already have the printed parts and components for the AuthentiKit F-86 Sabre Throttle v1.0. It breaks the build into 241 steps with 3D views, color-coded wires, individual screw placements and 20 illustrated reference sheets.
+**This is an independent assembly aid only.** The 3D guide, printable sheets and poster are unofficial. Use them alongside the [original AuthentiKit F-86 Sabre Throttle project and instructions](https://download.authentikit.org/filebase/index.php?file/83-f-86-sabre-throttle/). If anything differs, stop and check AuthentiKit’s instructions and wiring diagram before continuing.
+
+**Thank you to the [AuthentiKit](https://authentikit.org/) team.** We’re grateful for the hours you spent designing, testing and documenting this throttle. Sharing the files and instructions makes it possible for the rest of us to build one at home.
+
+This guide is for builders who already have the printed parts and components for version 1.0. It covers 241 steps with 3D views, color-coded wires, individual screw placements and 20 illustrated reference sheets.
 
 ## See the whole throttle
 
@@ -13,7 +17,7 @@ Choose **See all parts** (**All parts** on a phone) from any step. The arrow at 
 - Drag the slider between **Assembled**, **Open case** and **All parts**. Press Play to watch the throttle come apart or go back together. Drag the model to turn it and pinch or scroll to zoom.
 - Tap a group heading to zoom in. Tap a piece or screw to open its step. **Find a part** lets you highlight a piece by name, screw code, step or wire ID. **Fit all** brings the whole drawing back.
 - Tap a wire or choose **Trace wires**. Both ends stay labeled while you turn the model. **Cut**, **Fit** and **Connect** open the relevant instructions.
-- Use **Poster PDF** for one landscape sheet. Blue numbers indicate steps and orange numbers indicate screw steps. Tap a piece in the PDF to open its step online. The QR code opens the exploded view. The sheet also scales down to 18 × 12 inches at 50%.
+- Use **Poster PDF** for one landscape sheet. Blue numbers indicate steps and orange numbers indicate screw steps. Tap a piece in the PDF to open its step online. The two QR codes open the original AuthentiKit project and this interactive guide. The sheet also scales down to 18 × 12 inches at 50%.
 
 The drawing covers 195 installed items, including 47 printed pieces, 86 screws, 14 ferrules and 18 individual wires. Each assembly uses one throttle strip. The poster shows the three-click strip. Choose **Smooth** at [step 156](https://robgrady.github.io/f86-throttle/#s156) to see the alternative in 3D. Tools, spare pieces and the external hub are excluded. Small items are enlarged.
 

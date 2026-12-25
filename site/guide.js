@@ -163,6 +163,7 @@ export function createGuide(steps,images,pause){
  function page(p){
   pause()
   select.value=p;$('sprev').disabled=p===1;$('snext').disabled=p===titles.length
+  $('coverLinks').hidden=p!==1
   $('page').src=images[p-1];$('page').alt='Page '+p+' · '+titles[p-1]
   $('spread').classList.remove('big');$('big').setAttribute('aria-pressed','false')
   const block=focus(n,s,p)
