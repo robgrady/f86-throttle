@@ -1,0 +1,48 @@
+<dialog id="xview" aria-labelledby="xtitle">
+ <div class="xheader">
+  <button id="xreturn" data-icon="left"><span>Back to step</span></button>
+  <h2 id="xtitle">Exploded view</h2>
+  <span class="xtotals">F-86 Sabre &nbsp; / &nbsp; 47 printed parts · 86 screws · 18 wires</span>
+  <a id="xposter" class="pdf" href="F-86-Exploded-Poster.pdf" target="_blank" rel="noopener" title="Open the 36 × 24 inch printable poster">Poster PDF ↗</a>
+  <button id="xfinder" data-icon="list" aria-controls="xside" aria-expanded="true">Find a part</button>
+  <button class="cross" data-icon="x" aria-label="Close exploded view"></button>
+ </div>
+ <div id="xbody">
+  <div id="xstage">
+   <div id="xtools">
+    <button id="xfit" data-icon="full" aria-label="Reset whole view" title="Reset whole view"><span>Fit all</span></button>
+    <select id="xsection" aria-label="Zoom to an assembly"><option value="">All assemblies</option></select>
+    <button id="xtrace" aria-pressed="false" title="See wiring inside the open case">Trace wires</button>
+    <button id="xout" data-icon="minus" aria-label="Zoom out"></button>
+    <button id="xin" data-icon="plus" aria-label="Zoom in"></button>
+   </div>
+   <div id="xviewport">
+    <canvas id="xcanvas" aria-label="3D exploded throttle. Drag to rotate. Pinch or scroll to zoom. Tap a part for its step."></canvas>
+    <div id="xlabels"></div><div id="xtip" hidden></div>
+    <p id="xerror" hidden>3D requires WebGL 2. Use Find a part for step links or open the poster above.</p>
+   </div>
+   <div id="xfooter">
+    <div id="xdetail" hidden></div>
+    <div id="xhelp">Drag to turn · Pinch or scroll to zoom · Tap a part to open its step</div>
+    <div id="xcontrols">
+     <button id="xplay" class="primary" data-icon="play" title="Animate assembly or separation" aria-label="Animate assembly or separation"></button>
+     <div class="xrange">
+      <input id="xslider" type="range" min="0" max="100" value="100" aria-label="Separate the parts">
+      <div><button data-pose="0">Assembled</button><button data-pose="48">Open case</button><button data-pose="100">All parts</button></div>
+     </div>
+     <output id="xamount" for="xslider">100%</output>
+    </div>
+   </div>
+  </div>
+  <section id="xside" aria-label="Parts and wire finder">
+   <div class="xsearch">
+    <input type="search" id="xquery" placeholder="Search parts, wires or steps" aria-label="Search parts, wires or steps">
+    <div id="xfilters"><button data-filter="all" aria-pressed="true">All</button><button data-filter="parts">Parts</button><button data-filter="screws">Screws</button><button data-filter="wires">Wires</button></div>
+    <p id="xcount"></p>
+   </div>
+   <div id="xrows"></div>
+   <div id="xnote">Small parts are enlarged. Wire paths show connections. Follow the numbered steps for fitting and routing.</div>
+  </section>
+ </div>
+</dialog>
+<script id="xfile" type="text/plain">@@POSTER@@</script>

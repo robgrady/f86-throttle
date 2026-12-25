@@ -1,3 +1,4 @@
+import {installExploded} from './exploded.js';
 import {createGuide,instruction} from './guide.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -457,6 +458,17 @@ window.addEventListener('keydown',e=>{
  else if(e.key.toLowerCase()=='r')$('reset').click()
  else if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();play()}
 })
-window.addEventListener('hashchange',()=>show(hash()))
-show(hash())
+const openExploded=installExploded({data,make,light,ico,go:show,pause:()=>{finishTour();stop()},step:()=>index+1,smooth:()=>smooth})
+function navigate(){
+ const route=/^#exploded(?:-s(\d+))?$/.exec(location.hash)
+ if(route){
+  if(!st||route[1])show((+route[1]||1)-1)
+  openExploded()
+ }else{
+  if($('xview').open)$('xview').close()
+  show(hash())
+ }
+}
+window.addEventListener('hashchange',navigate)
+navigate()
 new ResizeObserver(()=>{if(st){$('where').textContent=(mobile()?'':'Step ')+(index+1)+' / '+data.length;if(W!==bench.clientWidth||H!==bench.clientHeight)frame(!!tour)}}).observe(bench)

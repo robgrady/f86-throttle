@@ -4,6 +4,21 @@
 
 An independent guide for people who already have the printed parts and components for the AuthentiKit F-86 Sabre Throttle v1.0. It breaks the build into 241 steps with 3D views, color-coded wires, individual screw placements and 20 illustrated reference sheets.
 
+## See the whole throttle
+
+[**Explore the 3D exploded view**](https://robgrady.github.io/f86-throttle/#exploded) · [**Print the 36 × 24 inch poster**](https://robgrady.github.io/f86-throttle/F-86-Exploded-Poster.pdf)
+
+Choose **See all parts** (**All parts** on a phone) from any step. The arrow at the top left takes you back to that step.
+
+- Drag the slider between **Assembled**, **Open case** and **All parts**. Press Play to watch the throttle come apart or go back together. Drag the model to turn it and pinch or scroll to zoom.
+- Tap a group heading to zoom in. Tap a piece or screw to open its step. **Find a part** lets you highlight a piece by name, screw code, step or wire ID. **Fit all** brings the whole drawing back.
+- Tap a wire or choose **Trace wires**. Both ends stay labeled while you turn the model. **Cut**, **Fit** and **Connect** open the relevant instructions.
+- Use **Poster PDF** for one landscape sheet. Blue numbers indicate steps and orange numbers indicate screw steps. Tap a piece in the PDF to open its step online. The QR code opens the exploded view. The sheet also scales down to 18 × 12 inches at 50%.
+
+The drawing covers 195 installed items, including 47 printed pieces, 86 screws, 14 ferrules and 18 individual wires. Each assembly uses one throttle strip. The poster shows the three-click strip. Choose **Smooth** at [step 156](https://robgrady.github.io/f86-throttle/#s156) to see the alternative in 3D. Tools, spare pieces and the external hub are excluded. Small items are enlarged.
+
+**Before cutting W18**, use 15 cm for the black jumper from post B to H7 slot 1. This follows page 30 of the original assembly instructions and the 205 cm black-wire total. The kit wiring drawing shows 10 cm. Socket positions follow the kit drawing with the opening left, counting from the bottom. Check [step 201](https://robgrady.github.io/f86-throttle/#s201) before wiring.
+
 ## Read each step beside the animation
 
 The picture or chart updates when you tap **Next**. The PDF is optional. Try [connecting the left sensor wire](https://robgrady.github.io/f86-throttle/#s26) or [finding the correct socket slot](https://robgrady.github.io/f86-throttle/#s209).
@@ -40,9 +55,24 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run build
 ```
 
-Open `site/dist/F-86-3D-Assembly.html` for the self-contained version. GitHub Actions publishes `site/dist/` on pushes to main. The online guide loads illustrations as needed and fetches the PDF only when opened. The standalone HTML includes both the pictures and the PDF. Save that HTML file before going offline.
+Open `site/dist/F-86-3D-Assembly.html` for the self-contained version. GitHub Actions publishes `site/dist/` on pushes to main. The online guide loads illustrations as needed and loads each PDF when opened. The standalone HTML includes the pictures, the guide PDF and the poster. Save that HTML file before going offline.
 
 The viewer is in `site/app.js` and `site/frame.html`. The illustrated instructions use `site/guide.js`, `site/guide.css` and `site/guide-data.mjs`. The figure and paragraph positions in `site/data/pages.json` use 612 × 792 PDF points from the top left. Update those positions and the matching page images if the printable guide changes. The compressed scene descriptions are in `site/data/steps.json.gz`. Each step has a local camera, part placements, target points and a reference to its location on the throttle. The indexed display meshes are in `site/data/meshes.json`. Use the original AuthentiKit download for printing.
+
+### Poster sources and browser checks
+
+The exploded viewer and poster share the positions and wiring in `site/exploded-data.mjs` and the 3D geometry in `site/exploded-scene.js`. The ready-to-print PDF is checked in so routine builds need no browser or font installation. To regenerate it, run the following from `site/` after the initial build. Provide the static Inter Regular, SemiBold and Bold and Barlow Condensed Bold and ExtraBold TTF files in `FONT_DIR` (defaults to `/Library/Fonts`). Use a Python environment with ReportLab and Pillow. Set `CHROME_BIN` to an existing Chrome executable or use Playwright Chromium.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tools/render-poster.mjs
+python3 tools/poster.py
+npm run build
+node tools/test-exploded.mjs
+```
+
+The optional browser test checks all 195 selection targets, traces every wire, switches the strip, tries the mobile controls and opens the embedded offline poster. Pass a published base URL ending in a slash to test a deployment.
 
 ## Attribution
 
