@@ -1,3 +1,4 @@
+import {createGuide,instruction} from './guide.js';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -77,7 +78,7 @@ function rendererFor(c){const r=new T.WebGLRenderer({canvas:c,alpha:true,antiali
 try{
  renderer=rendererFor(canvas);miniRenderer=rendererFor($('mini'))
  orbit=new OrbitControls(camera,canvas);orbit.minZoom=.14;orbit.maxZoom=22;orbit.screenSpacePanning=true;orbit.addEventListener('change',()=>{if(valid)redraw()})
-}catch(e){$('error').hidden=false;$('error').textContent='To rotate parts, open this file in a WebGL 2 browser such as Chrome or Safari with hardware acceleration. You can still read the steps and open the illustrated sheets.';console.warn(e)}
+}catch(e){$('error').hidden=false;$('error').textContent='To rotate parts, open this file in a WebGL 2 browser such as Chrome or Safari with hardware acceleration. You can still read the instructions here or open the PDF.';console.warn(e)}
 try{smooth=localStorage.f86strip=='smooth'}catch{}
 function setCam(cam,dir,up,ar,span,target,shift=0){
  let h=span/2
@@ -408,12 +409,12 @@ function show(i){
  $('adult').hidden=!st.adult
  $('title').textContent=st.name
  $('step').innerHTML='<small>Step</small>'+pad(index+1)
- $('part').textContent=st.what
+ $('part').textContent=index===1?'5 different screw heads':index===200?'RJ45 socket · keep USB unplugged':st.what
  $('label').textContent=st.kind=='screw'?'1 × screw':st.kind=='remove'?'Save this':st.new.length?'You need':index==0?'Before you start':'Look for'
- $('words').textContent=st.words
+ $('words').textContent=instruction(index+1,st)
  $('check').hidden=!st.check;$('check').innerHTML=ico('check')+'<span>'+st.check+'</span>'
  $('mini').hidden=!st.new.length;document.querySelector('.take').classList.toggle('short',!st.new.length)
- $('gauge').hidden=st.kind!='screw';$('sheetbtn').innerHTML=ico('book')+'Open sheet '+pad(st.ref)
+ $('gauge').hidden=st.kind!='screw';updateGuide(index+1,smooth)
  $('toggle').hidden=st.variable!='strip'
  $('controls').hidden=!st.new.length||!renderer;$('hint').hidden=!$('controls').hidden
  $('prev').disabled=!index
@@ -429,18 +430,8 @@ $('reset').onclick=()=>{whole=false;ghost=false;ui();model()}
 $('fit').onclick=()=>{whole=!whole;ui();frame()}
 $('ghost').onclick=()=>{finishTour();ghost=!ghost;ui();if(!renderer)return;scene.remove(oldG);oldG=make(st.base,false,ghost);scene.add(oldG);redraw()}
 for(let [id,f] of [['more',1.28],['less',1/1.28]])$(id).onclick=()=>{if(!renderer)return;finishTour();camera.zoom=clamp(camera.zoom*f,.14,22);camera.updateProjectionMatrix();redraw()}
-for(let id of ['clicks','smooth'])$(id).onclick=()=>{smooth=id=='smooth';try{localStorage.f86strip=id}catch{}ui();model()}
-const pages=['Tools and safety','Felt patterns','Wire lengths','Round pivots','Sensor wiring','Brake switches','Slider','Push buttons','Tubes and post C','Long lever','Flaps lever','Front plates','Throttle stops','Throttle wiring','Case halves','Posts A and B','Socket positions','Lid and labels','Windows tests','Screw chart']
-pages.forEach((name,i)=>$('sheetno').add(new Option(pad(i+1)+' · '+name,i+1)))
-function page(n){
- finishTour();stop();$('sheetno').value=n;$('sprev').disabled=n==1;$('snext').disabled=n==20
- $('page').src=paper[n-1];$('page').alt=pages[n-1];$('page').classList.remove('big');$('big').innerHTML=ico('plus')
- if(!$('pages').open)$('pages').showModal()
- $('paper').scrollTo(0,0)
-}
-$('big').onclick=$('page').onclick=()=>{$('big').innerHTML=ico($('page').classList.toggle('big')?'minus':'plus')}
-$('sheetbtn').onclick=()=>page(st.ref);$('gauge').onclick=()=>page(20)
-$('sheetno').onchange=e=>page(+e.target.value);$('sprev').onclick=()=>page(+$('sheetno').value-1);$('snext').onclick=()=>page(+$('sheetno').value+1)
+for(let id of ['clicks','smooth'])$(id).onclick=()=>{smooth=id=='smooth';try{localStorage.f86strip=id}catch{}updateGuide(index+1,smooth);ui();model()}
+const updateGuide=createGuide(data,paper,()=>{finishTour();stop()})
 $('about').onclick=()=>{finishTour();stop();$('help').showModal()}
 $('number').max=data.length
 let groups=new Map(),links=[]

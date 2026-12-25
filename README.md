@@ -1,8 +1,17 @@
 # F-86 Sabre Throttle · 3D assembly guide
 
-[**Open the interactive guide**](https://robgrady.github.io/f86-throttle/) · [Try a screw placement](https://robgrady.github.io/f86-throttle/#s176) · [Standalone HTML for offline use](https://robgrady.github.io/f86-throttle/F-86-3D-Assembly.html)
+[**Open the interactive guide**](https://robgrady.github.io/f86-throttle/) · [Try a screw placement](https://robgrady.github.io/f86-throttle/#s176) · [Printable 20-page PDF](https://robgrady.github.io/f86-throttle/F-86-Assembly-Guide.pdf) · [Standalone HTML for offline use](https://robgrady.github.io/f86-throttle/F-86-3D-Assembly.html)
 
 An independent guide for people who already have the printed parts and components for the AuthentiKit F-86 Sabre Throttle v1.0. It breaks the build into 241 steps with 3D views, color-coded wires, individual screw placements and 20 illustrated reference sheets.
+
+## Read each step beside the animation
+
+The picture or chart updates when you tap **Next**. The PDF is optional. Try [connecting the left sensor wire](https://robgrady.github.io/f86-throttle/#s26) or [finding the correct socket slot](https://robgrady.github.io/f86-throttle/#s209).
+
+- Tap the picture or **Instructions** to see the full page. The orange outline shows the matching instruction or chart entry. Several 3D steps can share one printed instruction.
+- For a screw, tap **Screw chart** to highlight its head and size on page 20. Use a ruler to measure screws. If you print the chart, choose actual size and check its 50 mm line.
+- **Open PDF** opens this guide's illustrated pages in a separate tab. If your PDF viewer starts at the cover, use the page number on the Instructions button.
+- On small screens, tap **More ↓** or scroll the instructions to see the rest of a step.
 
 ## Original AuthentiKit project
 
@@ -31,9 +40,9 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run build
 ```
 
-Open `site/dist/F-86-3D-Assembly.html` for the self-contained version. GitHub Actions publishes `site/dist/` on pushes to main. The online guide loads reference sheets only when opened.
+Open `site/dist/F-86-3D-Assembly.html` for the self-contained version. GitHub Actions publishes `site/dist/` on pushes to main. The online guide loads illustrations as needed and fetches the PDF only when opened. The standalone HTML includes both the pictures and the PDF. Save that HTML file before going offline.
 
-The viewer is in `site/app.js` and `site/frame.html`. The compressed scene descriptions are in `site/data/steps.json.gz`. Each step has a local camera, part placements, target points and a reference to its location on the throttle. The indexed display meshes are in `site/data/meshes.json`. Use the original AuthentiKit download for printing.
+The viewer is in `site/app.js` and `site/frame.html`. The illustrated instructions use `site/guide.js`, `site/guide.css` and `site/guide-data.mjs`. The figure and paragraph positions in `site/data/pages.json` use 612 × 792 PDF points from the top left. Update those positions and the matching page images if the printable guide changes. The compressed scene descriptions are in `site/data/steps.json.gz`. Each step has a local camera, part placements, target points and a reference to its location on the throttle. The indexed display meshes are in `site/data/meshes.json`. Use the original AuthentiKit download for printing.
 
 ## Attribution
 

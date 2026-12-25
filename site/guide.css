@@ -1,0 +1,147 @@
+/* Keep the work, its instructions and the linked page together. */
+.sr{position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%)}
+aside{min-width:0}
+.detail{--pad:clamp(17px,1.85vw,30px);padding:var(--pad);padding-bottom:10px}
+#step{font-size:clamp(36px,3vw,46px);margin:14px 0 5px}
+h1{margin-bottom:16px}
+.take{padding:8px 12px;gap:8px;margin-bottom:15px;min-height:0;border-radius:12px}
+#mini{width:71px;height:62px}
+#words{margin-bottom:15px;line-height:1.47}
+#check{font-size:14px;margin-bottom:12px;padding:9px 12px}
+#gauge{font-size:12px;padding:4px 6px;min-height:32px;border-radius:7px;color:var(--blue);white-space:normal;max-width:64px;line-height:1.25}
+#skip{margin-top:5px}
+#bottom{padding:12px clamp(17px,1.85vw,30px) 18px}
+.ref{gap:10px;margin:0 0 10px}
+.pdf,#sheetbtn{color:var(--blue);font-size:14px;min-height:42px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;gap:6px;font-weight:660;text-decoration:none;white-space:nowrap;letter-spacing:-.1px}
+#sheetbtn{background:#eaf3ff;border:1px solid #d6e7fb;flex:1}
+.pdf{border:1px solid #b9cee4}
+.pdf:hover,#sheetbtn:hover{background:#deedff;border-color:#79a2d5;color:#083e97}
+.pdf span{font-size:16px;line-height:1}
+#illustration{position:relative;width:100%;padding:14px;display:flex;align-items:stretch;flex-direction:column;text-align:left;white-space:normal;font-size:14px;line-height:1.42;letter-spacing:0;font-weight:480;border-radius:12px;gap:9px;cursor:zoom-in;color:#324f64;border-color:#bdd1e2}
+#illustration:hover{background:#f8fbff;border-color:#6398d2;box-shadow:0 2px 8px #12498312}
+#illustration strong{display:block;color:var(--ink);font-size:15px;font-weight:720;line-height:1.28;padding-right:19px}
+#illustration:after{content:'';position:absolute;right:10px;top:11px;width:15px;height:15px;background:linear-gradient(#42688d,#42688d) 0 0/6px 2px,linear-gradient(#42688d,#42688d) 0 0/2px 6px,linear-gradient(#42688d,#42688d) 100% 0/6px 2px,linear-gradient(#42688d,#42688d) 100% 0/2px 6px,linear-gradient(#42688d,#42688d) 0 100%/6px 2px,linear-gradient(#42688d,#42688d) 0 100%/2px 6px,linear-gradient(#42688d,#42688d) 100% 100%/6px 2px,linear-gradient(#42688d,#42688d) 100% 100%/2px 6px;background-repeat:no-repeat}
+#illustration.pictured{flex-direction:row;align-items:center;gap:14px;padding:12px}
+#illustration .sample{width:38%;min-width:0;height:clamp(92px,8vw,134px)}
+.caption{flex:1;min-width:0;text-wrap:pretty}
+.caption strong{margin-bottom:4px}
+.cells,.results,.pinout,.cuts,.heads,.bundles,.fold>span{display:grid;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.cells>span,.results>span,.cuts>span{border-radius:7px;background:#f1f6fa;font-size:13px;font-weight:580;padding:6px 2px}
+.cells small{display:block;font-size:12px;margin-bottom:2px}
+#illustration .cells strong{font-size:13px;padding:0}
+.swatch{display:inline-block;vertical-align:middle;width:12px;height:12px;border:1px solid #102c4860;box-shadow:0 0 0 1px #fff9;border-radius:50%;margin:-2px 5px 0 0}
+#illustration .current{color:#823305;background:#fff2df;box-shadow:inset 0 0 0 2px #ea691f;font-weight:750;border-radius:6px}
+.fold svg{width:100%;height:auto}
+.fold>span{grid-template-columns:repeat(4,1fr);gap:0;font-size:12px;font-weight:650;margin-top:3px}
+.cuts{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+.cuts>span{text-transform:capitalize}.cuts b{display:block;color:var(--ink);font-size:15px}
+.heads{grid-template-columns:repeat(3,1fr);padding-right:10px;font-size:12px;font-weight:600;gap:10px 2px}
+.heads svg{width:45px;height:24px;color:#456781;display:block;margin:0 auto 3px}
+.bundles{grid-template-columns:repeat(2,1fr);text-align:start}
+.bundles span{white-space:nowrap}
+.pinout{grid-template-columns:32px repeat(3,1fr);font-size:13px;line-height:1.5;gap:0;align-items:center}
+.pinout b{background:#183c58;color:white;padding:3px 0}
+.pinrow{display:contents}
+.pinrow>span{border-bottom:1px solid #dbe5ec}
+.pinrow:nth-child(even)>span{background:#f1f6fa}
+.pinrow>span>span{display:block}
+#pages{width:min(94vw,940px)}
+#pages #sheetno{max-width:none;min-width:0}
+#pagepdf span{font-size:inherit}
+#paper{flex:1;min-height:0}
+#spread{position:relative;aspect-ratio:612/792;width:100%;margin:auto}
+#spread.big{width:max(130%,1224px)}
+#paper #page{width:100%;height:auto}
+#spread.big #page{cursor:zoom-out}
+#big[aria-pressed="true"] path{d:path("M5 12h14")}
+#mark{position:absolute;box-shadow:0 0 0 2px #f16c15;pointer-events:none;background:#ff98151c;border-radius:4px}
+#excerpt{display:none;max-height:27dvh;overflow:auto;padding:10px 14px;font-size:15px;background:#fff6e9;line-height:1.4;border-left:4px solid #ed691f}
+@media(min-width:980px) and (min-height:521px){main{grid-template-columns:minmax(0,1fr) clamp(356px,33vw,478px)}}
+@media(max-width:1050px){.tools button span{display:none}#zoomPath span{display:inline}}
+@media(max-height:820px){
+ #step{font-size:34px;margin:10px 0 4px}
+ .take,#words{margin-bottom:12px}
+ h1{margin-bottom:12px}
+ #bottom{padding:10px 17px 13px}
+ .nav button{min-height:46px}
+ #illustration .sample{height:98px}
+}
+@media(max-width:860px){
+ #pages h2{display:none}
+ #excerpt{display:block}
+ #illustration{padding:10px;font-size:13px}
+ #illustration strong{font-size:14px}
+ #illustration.pictured{padding:10px;gap:10px}
+ .ref{gap:7px}
+ .pdf,#sheetbtn{padding-inline:9px;font-size:13px}
+}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){
+ main{grid-template-rows:minmax(200px,40.5%) minmax(0,1fr)}
+ .detail{padding:10px 15px 5px}
+ h1{margin:3px 0 7px;font-size:25px}
+ .take{margin-bottom:7px;padding:5px 9px;gap:8px;border-radius:10px}
+ #mini{width:46px;height:37px}
+ #gauge{max-width:82px;font-size:12px;padding:3px 5px}
+ #check,#words{line-height:1.36;margin-bottom:8px}
+ #check{font-size:13px;padding:6px 8px}
+ #bottom{padding:6px 14px max(8px,env(safe-area-inset-bottom))}
+ .ref{margin-bottom:6px}
+ .pdf,#sheetbtn{min-height:38px;padding:6px 10px}
+ .nav button{min-height:43px}
+ #illustration,#illustration.pictured{padding:9px;gap:7px}
+ #illustration .sample{height:77px;width:32%}
+ .heads svg{height:18px}
+ .heads{gap:4px 2px}
+ #pagepdf span{display:none}
+ #pages>div:first-child{padding:7px;gap:4px}
+ #pages button,#pages #sheetno,#pagepdf{padding:6px;font-size:13px;min-height:38px}
+ #pages #sheetno{max-width:none;width:0}
+ #pages button{min-width:30px}
+ #pages button svg{width:17px}
+ #skip{padding:3px 0 6px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .detail{padding:8px 14px}
+ #bottom{padding:4px 12px 6px}
+ .ref{margin-bottom:4px}
+ .nav button,.pdf,#sheetbtn{font-size:13px;min-height:34px;padding:5px 8px}
+ #mini{height:35px;width:46px}
+ .take,#words{padding-block:3px;margin-bottom:5px}
+ #illustration .sample{height:70px}
+}
+/* These pages need room for eight positions beside the socket. */
+#illustration:has(.pinout){padding:9px;gap:6px}
+#illustration:has(.pinout) strong{font-size:13px}
+.pinout{line-height:1.38}
+@media(max-height:810px) and (min-width:761px){
+ #illustration:has(.pinout){padding:6px}
+ #illustration:has(.pinout)>strong{display:none}
+ #illustration:has(.pinout):after{display:none}
+}
+@media(max-width:760px) and (orientation:portrait),(max-width:600px){
+ main:has(.pinout){grid-template-rows:minmax(185px,32%) minmax(0,1fr)}
+ .pinout{line-height:1.32}
+ #illustration:has(.pinout)>strong,#illustration:has(.pinout):after{display:none}
+ #illustration:has(.pinout){padding:6px}
+}
+@media(max-height:740px) and (max-width:760px){
+ .detail{padding:7px 12px 4px}
+ .detail:has(.pinout) #mini{display:none}
+ .detail:has(.pinout) #words{font-size:14px}
+ .detail:has(.pinout) .top{min-height:15px}
+ .pinout:has(.current)>span:not(:has(.current)){display:none}
+}
+#excerpt.ruler{display:block}
+
+#readmore{margin-left:auto;min-height:0;height:20px;border:0;font-size:12px;color:var(--blue);padding:0 4px;background:transparent}
+@media(max-height:700px) and (max-width:600px) and (orientation:portrait){
+ main{grid-template-rows:minmax(190px,37%) minmax(0,1fr)}
+ #words{font-size:14px}
+ #check{font-size:13px}
+ #mini{height:30px}
+ .take{padding-block:4px}
+ #bottom{padding:4px 10px 7px}
+ .ref{margin-bottom:3px}
+ .nav button{min-height:38px;padding-block:5px}
+ h1{font-size:22px}
+}
